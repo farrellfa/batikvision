@@ -3,6 +3,7 @@ BatikVision AI Web Application (Flask Backend)
 ----------------------------------------------
 Klasifikasi Motif Batik Indonesia Berbasis Deep Learning
 (Custom CNN & Transfer Learning ResNet50)
+Author: Muh. Farrell Fawwaz Annaufal (NIM 202510370110283)
 """
 
 from __future__ import annotations
