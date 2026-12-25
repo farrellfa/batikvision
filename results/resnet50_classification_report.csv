@@ -1,0 +1,8 @@
+class_name,display_name,precision,recall,f1_score,support
+batik_kawung,Batik Kawung,1.0,1.0,1.0,15
+batik_megamendung,Batik Megamendung,1.0,1.0,1.0,15
+batik_parang,Batik Parang,1.0,1.0,1.0,15
+batik_sidomukti,Batik Sidomukti,1.0,1.0,1.0,15
+batik_truntum,Batik Truntum,1.0,1.0,1.0,15
+macro_avg,Macro Average,1.0,1.0,1.0,75
+accuracy,Overall Accuracy,,,1.0,75

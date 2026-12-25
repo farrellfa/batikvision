@@ -1,0 +1,19 @@
+[project]
+name = "batikvision"
+version = "1.0.0"
+description = "BatikVision: Klasifikasi Motif Batik Indonesia Berbasis Deep Learning (Custom CNN & Transfer Learning ResNet50) dengan Deployment Flask"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "flask>=3.0.0",
+    "gunicorn>=22.0.0",
+    "tensorflow>=2.16.0",
+    "numpy>=1.26.0",
+    "pillow>=10.0.0",
+    "scikit-learn>=1.4.0",
+    "matplotlib>=3.8.0",
+    "pandas>=2.1.0",
+]
+
+[tool.pdm]
+distribution = false

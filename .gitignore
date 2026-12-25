@@ -1,0 +1,26 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+.pdm-python
+.pdm-build/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Local caches, redundant backup weights & large raw/augmented datasets
+.keras_cache/
+data/source_splits/
+data/batik_5class_5000/
+data/feature_cache/
+models/*.weights.h5
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

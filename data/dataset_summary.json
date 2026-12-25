@@ -1,0 +1,75 @@
+{
+  "image_size": [
+    224,
+    224
+  ],
+  "seed": 42,
+  "augmentations": [
+    "Rotation (-30 to +30 deg, border-safe crop)",
+    "Horizontal Flip (p=0.5)",
+    "Random Zoom (0.78x - 1.00x)",
+    "Random Brightness (0.78x - 1.24x)"
+  ],
+  "classes": [
+    "batik_kawung",
+    "batik_megamendung",
+    "batik_parang",
+    "batik_sidomukti",
+    "batik_truntum"
+  ],
+  "per_class": {
+    "batik_kawung": {
+      "display_name": "Batik Kawung",
+      "train_original": 105,
+      "train_augmented": 895,
+      "train_total": 1000,
+      "val": 30,
+      "test": 15,
+      "total": 1045
+    },
+    "batik_megamendung": {
+      "display_name": "Batik Megamendung",
+      "train_original": 105,
+      "train_augmented": 895,
+      "train_total": 1000,
+      "val": 30,
+      "test": 15,
+      "total": 1045
+    },
+    "batik_parang": {
+      "display_name": "Batik Parang",
+      "train_original": 105,
+      "train_augmented": 895,
+      "train_total": 1000,
+      "val": 30,
+      "test": 15,
+      "total": 1045
+    },
+    "batik_sidomukti": {
+      "display_name": "Batik Sidomukti",
+      "train_original": 105,
+      "train_augmented": 895,
+      "train_total": 1000,
+      "val": 30,
+      "test": 15,
+      "total": 1045
+    },
+    "batik_truntum": {
+      "display_name": "Batik Truntum",
+      "train_original": 105,
+      "train_augmented": 895,
+      "train_total": 1000,
+      "val": 30,
+      "test": 15,
+      "total": 1045
+    }
+  },
+  "splits": {
+    "train": 5000,
+    "val": 150,
+    "test": 75
+  },
+  "total_original_images": 750,
+  "total_images": 5225,
+  "cross_split_exact_duplicates": 0
+}

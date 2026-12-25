@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BatikVision — Klasifikasi Motif Batik Indonesia</title>
+  <meta name="description" content="BatikVision: Aplikasi web Flask untuk klasifikasi 5 motif batik Indonesia berbasis Deep Learning (Custom CNN & ResNet50) dengan filosofi budaya Nusantara." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=10" />
+</head>
+<body>
+  <!-- Illustrated Candi & Beringin Wallpaper + Living Clouds, Birds, Sunbeams & Leaves -->
+  <div class="bg-scene" aria-hidden="true">
+    <img id="bg-scene-img" src="{{ url_for('static', filename='images/nusantara_bg.jpg') }}?v=10" alt="" />
+    <div class="bg-scene-wash"></div>
+  </div>
+  <canvas id="nusantara-canvas" aria-hidden="true"></canvas>
+  <div class="batik-watermark-layer" aria-hidden="true"></div>
+
+  <!-- Feature #8: Minimalist Custom Cursor (Desktop Pointer Only) -->
+  <div id="cursor-dot" class="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" class="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Feature #5: Floating Liquid Glass Sticky Header + Feature #7: Dropdown Menu -->
+  <header id="sticky-header" class="sticky-header">
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="24" height="24">
+            <ellipse cx="18" cy="9" rx="3.4" ry="6.2" fill="#8C5A2B" />
+            <ellipse cx="18" cy="27" rx="3.4" ry="6.2" fill="#8C5A2B" />
+            <ellipse cx="9" cy="18" rx="6.2" ry="3.4" fill="#8C5A2B" />
+            <ellipse cx="27" cy="18" rx="6.2" ry="3.4" fill="#8C5A2B" />
+            <circle cx="18" cy="18" r="2.6" fill="#172A36" />
+          </svg>
+        </span>
+        <div class="brand-copy">
+          <span class="brand-name">BatikVision</span>
+          <span class="brand-sub">Nusantara Batik Archive</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Navigasi Utama">
+        <a href="#top" class="nav-link active">Beranda</a>
+        <a href="#classifier" class="nav-link">Klasifikasi</a>
+
+        <!-- Dropdown Menu 1: Motif Batik -->
+        <div class="nav-dropdown">
+          <button type="button" class="nav-link dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+            Motif Batik
+            <svg class="chev" viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 7.5L10 12.5L15 7.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <div class="dropdown-menu glass-sheet" role="menu">
+            <div class="dropdown-caption">Lima Motif Klasik</div>
+            {% for m in motifs %}
+            <button type="button" class="dropdown-item" data-open-motif="{{ m.id }}" role="menuitem">
+              <img src="{{ m.sample_url }}" alt="{{ m.display_name }}" />
+              <div>
+                <strong>{{ m.display_name }}</strong>
+                <span>{{ m.region }}</span>
+              </div>
+            </button>
+            {% endfor %}
+            <div class="dropdown-sep"></div>
+            <a href="#gallery" class="dropdown-all-link">Buka seluruh galeri</a>
+          </div>
+        </div>
+
+        <!-- Dropdown Menu 2: Bagian Halaman -->
+        <div class="nav-dropdown">
+          <button type="button" class="nav-link dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+            Eksplorasi
+            <svg class="chev" viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 7.5L10 12.5L15 7.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <div class="dropdown-menu glass-sheet compact" role="menu">
+            <a href="#favourites" class="dropdown-simple" role="menuitem">Motif Pilihan</a>
+            <a href="#heritage" class="dropdown-simple" role="menuitem">Sejarah &amp; Kuis Batik</a>
+            <a href="#gallery" class="dropdown-simple" role="menuitem">Galeri Motif</a>
+            <a href="#evaluation" class="dropdown-simple" role="menuitem">Evaluasi CNN vs ResNet50</a>
+          </div>
+        </div>
+
+        <a href="#evaluation" class="nav-link">Evaluasi</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#classifier" class="btn-ink magnetic-btn" data-magnetic="0.24">Uji Motif</a>
+        <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Buka Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-wrapper">
+    <!-- ASYMMETRIC EDITORIAL HERO WITH MULTI-LAYER PARALLAX -->
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy glass-card spotlight-card reveal" data-reveal data-parallax-speed="0.045">
+          <p class="hero-meta">UAP Pembelajaran Mesin · Universitas Muhammadiyah Malang</p>
+          <h1 class="hero-title">
+            Kenali motif batik Nusantara dan makna di baliknya.
+          </h1>
+          <p class="hero-lead">
+            Unggah foto kain batik untuk mengidentifikasi lima motif klasik Indonesia
+            menggunakan perbandingan <strong>Custom CNN</strong> dan <strong>ResNet50</strong>,
+            lengkap dengan asal daerah serta filosofi budayanya.
+          </p>
+
+          <!-- Feature #1: Magnetic CTA -->
+          <div class="hero-actions">
+            <a href="#classifier" class="btn-primary magnetic-btn" data-magnetic="0.26">
+              <span>Mulai Klasifikasi</span>
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 10h12M11 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="#evaluation" class="btn-secondary magnetic-btn" data-magnetic="0.2">
+              Lihat Hasil Evaluasi
+            </a>
+          </div>
+
+          <dl class="hero-metrics">
+            <div>
+              <dt>Dataset</dt>
+              <dd>{% if dataset_summary %}{{ "{:,}".format(dataset_summary.total_images).replace(",", ".") }}{% else %}5.225{% endif %} citra</dd>
+            </div>
+            <div>
+              <dt>ResNet50 Test</dt>
+              <dd>{% if evaluation %}{{ "%.2f"|format(evaluation.models.resnet50.test.accuracy * 100) }}%{% else %}100,00%{% endif %}</dd>
+            </div>
+            <div>
+              <dt>Holdout 225</dt>
+              <dd>{% if evaluation %}{{ "%.2f"|format(evaluation.models.resnet50.holdout_combined.accuracy * 100) }}%{% else %}99,11%{% endif %}</dd>
+            </div>
+            <div>
+              <dt>Custom CNN</dt>
+              <dd>{% if evaluation %}{{ "%.2f"|format(evaluation.models.custom_cnn.test.accuracy * 100) }}%{% else %}93,33%{% endif %}</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Right Column: Liquid Glass Curated Textile Showcase (Parallax + Spotlight + 3D Tilt) -->
+        <div class="hero-visual reveal" data-reveal data-delay="120" data-parallax-speed="-0.065">
+          <div class="hero-showcase glass-card spotlight-card tilt-card">
+            <div class="showcase-mosaic">
+              {% for m in motifs[:4] %}
+              <button type="button" class="mosaic-cell" data-open-motif="{{ m.id }}" title="{{ m.display_name }}">
+                <img src="{{ m.sample_url }}" alt="{{ m.display_name }}" />
+                <span>{{ m.display_name.replace('Batik ', '') }}</span>
+              </button>
+              {% endfor %}
+            </div>
+            <div class="showcase-foot">
+              <div>
+                <strong>5 Motif Klasik Nusantara</strong>
+                <span>Kawung, Megamendung, Parang, Sidomukti, Truntum</span>
+              </div>
+              <span class="showcase-pill">224×224 RGB</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <!-- SECTION 1: INTERACTIVE CLASSIFIER WORKBENCH -->
+      <section id="classifier" class="section">
+        <div class="container">
+          <div class="section-head split glass-banner reveal" data-reveal>
+            <div>
+              <p class="section-label">Klasifikasi Gambar</p>
+              <h2>Uji foto batik dengan dua arsitektur model.</h2>
+            </div>
+            <p class="section-desc">
+              Pilih ResNet50 untuk akurasi tertinggi, Custom CNN untuk inferensi tercepat,
+              atau bandingkan keduanya secara langsung pada gambar yang sama.
+            </p>
+          </div>
+
+          <!-- Clean Segmented Liquid Glass Mode Switcher -->
+          <div class="mode-switcher glass-sheet reveal" data-reveal role="radiogroup" aria-label="Pilih Model">
+            <button type="button" class="mode-btn active" data-mode="resnet50">
+              <span class="mode-title">Transfer Learning ResNet50</span>
+              <span class="mode-meta">Akurasi terbaik</span>
+            </button>
+            <button type="button" class="mode-btn" data-mode="custom_cnn">
+              <span class="mode-title">Custom CNN</span>
+              <span class="mode-meta">Ringan · 17 ms</span>
+            </button>
+            <button type="button" class="mode-btn" data-mode="compare">
+              <span class="mode-title">Bandingkan Keduanya</span>
+              <span class="mode-meta">Side-by-side</span>
+            </button>
+          </div>
+
+          <div class="classifier-grid">
+            <!-- Left Panel: Upload, Camera & Instant Test Samples -->
+            <div class="glass-card spotlight-card panel-pad reveal" data-reveal>
+              <div class="source-switch">
+                <button type="button" class="source-tab active" id="tab-upload-btn">Unggah Berkas</button>
+                <button type="button" class="source-tab" id="tab-camera-btn">Kamera</button>
+              </div>
+
+              <form id="predict-form" novalidate>
+                <div id="upload-mode-panel">
+                  <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="Unggah gambar batik">
+                    <input type="file" id="file-input" name="image" accept=".jpg,.jpeg,.png,.webp" hidden />
+                    <div id="drop-placeholder" class="drop-placeholder">
+                      <div class="upload-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8">
+                          <path d="M12 16V4m0 0l-4 4m4-4l4 4" stroke-linecap="round" stroke-linejoin="round" />
+                          <path d="M4 17v1a2 2 0 002 2h12a2 2 0 002-2v-1" stroke-linecap="round" />
+                        </svg>
+                      </div>
+                      <h3>Tarik gambar batik ke sini</h3>
+                      <p>atau <span class="link-accent">pilih dari komputer</span></p>
+                      <span class="hint-text">JPG, PNG, WEBP · Maksimal 10 MB</span>
+                    </div>
+
+                    <div id="preview-wrapper" class="preview-wrapper hidden">
+                      <img id="preview-image" src="" alt="Pratinjau kain batik" />
+                      <div class="preview-bar">
+                        <span id="file-label" class="file-label">batik.jpg</span>
+                        <button type="button" id="clear-btn" class="btn-subtle">Ganti</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Live Camera Panel -->
+                <div id="camera-mode-panel" class="camera-panel hidden">
+                  <div class="camera-stage">
+                    <video id="camera-video" autoplay playsinline muted></video>
+                    <canvas id="camera-canvas" hidden></canvas>
+                    <div id="camera-placeholder" class="camera-placeholder">
+                      <p>Arahkan kamera dekat pada pola motif kain dengan cahaya cukup.</p>
+                      <button type="button" id="start-camera-btn" class="btn-secondary magnetic-btn" data-magnetic="0.2">Aktifkan Kamera</button>
+                    </div>
+                  </div>
+                  <div id="camera-controls" class="camera-controls hidden">
+                    <button type="button" id="capture-btn" class="btn-primary magnetic-btn" data-magnetic="0.2">Ambil Foto</button>
+                    <button type="button" id="stop-camera-btn" class="btn-subtle">Tutup</button>
+                  </div>
+                </div>
+
+                <div id="error-box" class="error-box hidden" role="alert"></div>
+
+                <button type="submit" id="predict-btn" class="btn-primary full-width magnetic-btn" data-magnetic="0.2" disabled>
+                  <span class="btn-text">Identifikasi Motif</span>
+                  <span class="spinner hidden" aria-hidden="true"></span>
+                </button>
+              </form>
+
+              {% if samples %}
+              <div class="samples-block">
+                <p class="samples-caption">Atau coba langsung dari 5 citra uji asli:</p>
+                <div class="samples-grid">
+                  {% for s in samples %}
+                  <button
+                    type="button"
+                    class="sample-chip"
+                    data-sample-id="{{ s.id }}"
+                    data-sample-url="{{ s.url }}"
+                    data-sample-name="{{ s.display_name }}"
+                  >
+                    <img src="{{ s.url }}" alt="{{ s.display_name }}" loading="lazy" />
+                    <span>{{ s.display_name.replace('Batik ', '') }}</span>
+                  </button>
+                  {% endfor %}
+                </div>
+              </div>
+              {% endif %}
+            </div>
+
+            <!-- Right Panel: Structured Editorial Prediction Result -->
+            <div class="glass-card spotlight-card panel-pad result-panel reveal" data-reveal data-delay="100">
+              <div id="result-empty" class="result-empty">
+                <p class="empty-label">Hasil Prediksi</p>
+                <h3>Belum ada gambar yang dianalisis.</h3>
+                <p>
+                  Unggah foto kain batik atau pilih salah satu sampel uji di sebelah kiri untuk
+                  melihat nama motif, persentase keyakinan, asal daerah, filosofi budaya, dan
+                  distribusi probabilitas lima kelas.
+                </p>
+              </div>
+
+              <div id="result-content" class="result-content hidden"></div>
+
+              <div id="history-bar" class="history-bar hidden">
+                <span class="history-label">Riwayat sesi</span>
+                <div id="history-items" class="history-items"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: FAVOURITE MOTIFS (Clean Editorial 3-Column Row) -->
+      <section id="favourites" class="section">
+        <div class="container">
+          <div class="section-head split glass-banner reveal" data-reveal>
+            <div>
+              <p class="section-label">Motif Pilihan</p>
+              <h2>Tiga motif batik paling ikonik.</h2>
+            </div>
+            <p class="section-desc">
+              Setiap pola merekam sejarah, karakter daerah, dan doa yang diwariskan oleh para pembatik Nusantara.
+            </p>
+          </div>
+
+          <div class="favourites-grid">
+            {% for m in motifs[:3] %}
+            <article class="fav-card glass-card spotlight-card tilt-card reveal" data-reveal data-delay="{{ loop.index0 * 90 }}">
+              <div class="fav-media">
+                <img src="{{ m.sample_url }}" alt="{{ m.display_name }}" loading="lazy" />
+                <span class="fav-region">{{ m.region }}</span>
+              </div>
+              <div class="fav-body">
+                <h3>{{ m.display_name }}</h3>
+                <p>{{ m.philosophy[:132] }}…</p>
+                <div class="fav-actions">
+                  <button type="button" class="btn-secondary small magnetic-btn" data-magnetic="0.18" data-open-motif="{{ m.id }}">
+                    Baca filosofi
+                  </button>
+                  <button type="button" class="text-action" data-quick-predict="{{ m.id }}">
+                    Uji di AI →
+                  </button>
+                </div>
+              </div>
+            </article>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: PINNED STORYTELLING SECTION (Sticky Visual Stage + Scrollable Chapters + Quiz) -->
+      <section id="heritage" class="section pinned-section">
+        <div class="container">
+          <div class="section-head split glass-banner reveal" data-reveal>
+            <div>
+              <p class="section-label">Cerita &amp; Metodologi (Pinned Section)</p>
+              <h2>Dari warisan canting menuju visi komputer.</h2>
+            </div>
+            <p class="section-desc">
+              Gulir ke bawah untuk mengikuti perjalanan BatikVision — panel visual di sebelah kiri tetap tersemat dan berubah mengikuti tiap bab.
+            </p>
+          </div>
+
+          <div class="pinned-layout">
+            <!-- Left Sticky Pinned Visual Stage -->
+            <aside class="pinned-stage-wrap">
+              <div class="pinned-stage glass-card spotlight-card" id="pinned-stage">
+                <div class="pinned-stage-top">
+                  <span class="pinned-badge" id="pinned-badge">Bab 01 · Warisan Budaya</span>
+                  <span class="pinned-counter num" id="pinned-counter">01 / 04</span>
+                </div>
+                <div class="pinned-media-frame">
+                  <img id="pinned-img" src="{{ motifs[2].sample_url }}" alt="Visual Bab BatikVision" />
+                </div>
+                <div class="pinned-stage-copy">
+                  <h3 id="pinned-title">Warisan Budaya Takbenda UNESCO</h3>
+                  <p id="pinned-caption">Setiap goresan malam pada kain batik menyimpan filosofi luhur yang diwariskan lintas generasi di Nusantara.</p>
+                </div>
+                <div class="pinned-dots" aria-hidden="true">
+                  <span class="p-dot active" data-pdot="0"></span>
+                  <span class="p-dot" data-pdot="1"></span>
+                  <span class="p-dot" data-pdot="2"></span>
+                  <span class="p-dot" data-pdot="3"></span>
+                </div>
+              </div>
+            </aside>
+
+            <!-- Right Scrolling Narrative Chapters -->
+            <div class="pinned-chapters">
+              <article
+                class="pinned-step glass-card spotlight-card is-active"
+                data-pin-step="0"
+                data-pin-badge="Bab 01 · Warisan Budaya"
+                data-pin-title="Warisan Budaya Takbenda UNESCO"
+                data-pin-caption="Diakui UNESCO sejak 2 Oktober 2009 — motif keraton & pesisir mencerminkan identitas filosofis Nusantara."
+                data-pin-img="{{ motifs[2].sample_url }}"
+              >
+                <span class="step-index num">01</span>
+                <h3>Sejarah singkat batik Nusantara</h3>
+                <p>
+                  Membatik adalah tradisi menulis doa di atas kain dengan <em>canting</em> dan <em>malam</em>.
+                  Dari Keraton Yogyakarta dan Surakarta lahir motif klasik seperti
+                  <strong>Kawung, Parang, Sidomukti, dan Truntum</strong>, sementara pesisir utara
+                  Cirebon melahirkan <strong>Megamendung</strong> dengan gradasi warna khas.
+                </p>
+                <dl class="story-facts">
+                  <div><dt>Pengakuan UNESCO</dt><dd>2 Okt 2009</dd></div>
+                  <div><dt>Fokus Kelas</dt><dd>5 Motif Klasik</dd></div>
+                  <div><dt>Tujuan AI</dt><dd>Edukasi Budaya</dd></div>
+                </dl>
+              </article>
+
+              <article
+                class="pinned-step glass-card spotlight-card"
+                data-pin-step="1"
+                data-pin-badge="Bab 02 · Dataset 5.225 Citra"
+                data-pin-title="Augmentasi Tanpa Kebocoran Data"
+                data-pin-caption="Split train/val/test dipisahkan sebelum augmentasi (rotasi, flip, zoom, brightness) — 0 duplikat lintas split."
+                data-pin-img="{{ url_for('static', filename='plots/sample_augmentations.png') }}"
+              >
+                <span class="step-index num">02</span>
+                <h3>Dataset 5.225 citra terstandarisasi 224×224</h3>
+                <p>
+                  Dari 750 citra asli yang seimbang (150/kelas), data dipisah terlebih dahulu ke
+                  <strong>Validation (150 asli)</strong> dan <strong>Test (75 asli)</strong> sebelum
+                  data training diperkaya augmentasi rotasi <em>border-safe</em>, horizontal flip, zoom,
+                  dan brightness hingga tepat <strong>5.000 citra train</strong>.
+                </p>
+                <dl class="story-facts">
+                  <div><dt>Total Citra</dt><dd>5.225 RGB</dd></div>
+                  <div><dt>Duplikat Split</dt><dd>0 (MD5)</dd></div>
+                  <div><dt>Resolusi</dt><dd>224 × 224 px</dd></div>
+                </dl>
+              </article>
+
+              <article
+                class="pinned-step glass-card spotlight-card"
+                data-pin-step="2"
+                data-pin-badge="Bab 03 · Deep Learning"
+                data-pin-title="Transfer Learning ResNet50 Mengungguli CNN"
+                data-pin-caption="ResNet50 pretrained ImageNet meraih 100,00% Test Accuracy & 99,11% pada 225 citra holdout asli."
+                data-pin-img="{{ url_for('static', filename='plots/model_performance_comparison.png') }}"
+              >
+                <span class="step-index num">03</span>
+                <h3>Komparasi Custom CNN vs ResNet50</h3>
+                <p>
+                  <strong>Custom CNN</strong> (4 blok konvolusi, 424.933 parameter) meraih akurasi uji
+                  <strong>93,33%</strong> dalam <strong>17,15 ms</strong>. Dengan memanfaatkan representasi
+                  hierarkis ImageNet, <strong>Transfer Learning ResNet50</strong> melonjak hingga
+                  <strong>100,00% Test Accuracy (F1: 1,0000)</strong> dan <strong>99,11%</strong> pada 225 citra asli.
+                </p>
+                <dl class="story-facts">
+                  <div><dt>Custom CNN</dt><dd>93,33% Test</dd></div>
+                  <div><dt>ResNet50</dt><dd>100,00% Test</dd></div>
+                  <div><dt>Holdout 225</dt><dd>99,11%</dd></div>
+                </dl>
+              </article>
+
+              <!-- Step 4: Interactive Mini Quiz -->
+              <article
+                class="pinned-step glass-card spotlight-card quiz-step-card"
+                data-pin-step="3"
+                data-pin-badge="Bab 04 · Tantangan Interaktif"
+                data-pin-title="Uji Ketajaman Mata Anda Melawan AI"
+                data-pin-caption="Tebak 5 motif batik klasik dari pola visual dan asal daerahnya, lalu bandingkan skor Anda dengan ResNet50."
+                data-pin-img="{{ motifs[1].sample_url }}"
+              >
+                <div class="quiz-head">
+                  <div>
+                    <span class="step-index num">04</span>
+                    <h3>Kuis Tebak Motif Batik</h3>
+                  </div>
+                  <span class="quiz-score">Skor <strong id="quiz-score">0</strong>/<span id="quiz-total">5</span></span>
+                </div>
+                <div class="quiz-media">
+                  <img id="quiz-img" src="{{ motifs[0].sample_url }}" alt="Soal Kuis Batik" />
+                  <span id="quiz-step-badge" class="quiz-step">1 / 5</span>
+                </div>
+                <p id="quiz-hint" class="quiz-hint"></p>
+                <div id="quiz-options" class="quiz-options"></div>
+                <div id="quiz-feedback" class="quiz-feedback hidden"></div>
+                <div class="quiz-actions">
+                  <button type="button" id="quiz-next-btn" class="btn-primary small hidden">Soal Berikutnya</button>
+                  <button type="button" id="quiz-reset-btn" class="btn-secondary small hidden">Ulangi Kuis</button>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: SCROLL-LINKED HORIZONTAL SCROLL GALLERY -->
+      <section id="gallery" class="horizontal-section">
+        <div class="horizontal-sticky" id="horizontal-sticky">
+          <div class="container">
+            <div class="gallery-bar glass-banner">
+              <div>
+                <p class="section-label">Ensiklopedia Motif (Horizontal Scroll)</p>
+                <h2>Galeri lima motif batik Nusantara.</h2>
+              </div>
+              <div class="hscroll-meta">
+                <span class="hscroll-counter num" id="hscroll-counter">01 / 05</span>
+                <div class="hscroll-bar-track" aria-hidden="true">
+                  <div class="hscroll-bar-fill" id="hscroll-bar-fill"></div>
+                </div>
+                <div class="carousel-nav">
+                  <button type="button" id="gallery-prev" class="icon-circle glass-sheet magnetic-btn" data-magnetic="0.22" aria-label="Geser kiri">←</button>
+                  <button type="button" id="gallery-next" class="icon-circle glass-sheet magnetic-btn" data-magnetic="0.22" aria-label="Geser kanan">→</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="horizontal-viewport" id="horizontal-viewport">
+            <div id="gallery-track" class="horizontal-track">
+              {% for m in motifs %}
+              <article class="h-card glass-card spotlight-card tilt-card" data-open-motif="{{ m.id }}">
+                <div class="h-card-media">
+                  <img src="{{ m.sample_url }}" alt="{{ m.display_name }}" loading="lazy" />
+                  <span class="h-card-index num">0{{ loop.index }}</span>
+                </div>
+                <div class="h-card-body">
+                  <div class="tile-head">
+                    <h4>{{ m.display_name }}</h4>
+                    <div class="palette-dots" aria-label="Palet warna">
+                      {% for hex in m.palette %}
+                      <span class="swatch" style="background:{{ hex }}"></span>
+                      {% endfor %}
+                    </div>
+                  </div>
+                  <span class="tile-region">{{ m.region }}</span>
+                  <p class="h-card-desc">{{ m.philosophy[:130] }}…</p>
+                  <div class="h-card-foot">
+                    <span class="h-card-link">Baca filosofi lengkap →</span>
+                  </div>
+                </div>
+              </article>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: MODEL EVALUATION & BENCHMARK -->
+      <section id="evaluation" class="section">
+        <div class="container">
+          <div class="section-head split glass-banner reveal" data-reveal>
+            <div>
+              <p class="section-label">Evaluasi Model</p>
+              <h2>Custom CNN vs Transfer Learning ResNet50.</h2>
+            </div>
+            <p class="section-desc">
+              Diukur pada Test Set murni (75 citra asli) dan Validation Set (150 citra asli)
+              yang dipisahkan sebelum augmentasi tanpa kebocoran data.
+            </p>
+          </div>
+
+          {% if evaluation %}
+          {% set cnn = evaluation.models.custom_cnn %}
+          {% set res = evaluation.models.resnet50 %}
+
+          <div class="glass-card spotlight-card table-card reveal" data-reveal>
+            <table class="eval-table">
+              <thead>
+                <tr>
+                  <th>Metrik</th>
+                  <th>Custom CNN</th>
+                  <th class="col-best">ResNet50 (Transfer)</th>
+                  <th>Selisih</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Test Accuracy (75 citra)</strong></td>
+                  <td class="num">{{ "%.2f"|format(cnn.test.accuracy * 100) }}%</td>
+                  <td class="num col-best"><strong>{{ "%.2f"|format(res.test.accuracy * 100) }}%</strong></td>
+                  <td class="num delta">{{ "%+.2f"|format((res.test.accuracy - cnn.test.accuracy) * 100) }}%</td>
+                </tr>
+                <tr>
+                  <td><strong>Macro F1-Score (Test)</strong></td>
+                  <td class="num">{{ "%.4f"|format(cnn.test.f1_macro) }}</td>
+                  <td class="num col-best"><strong>{{ "%.4f"|format(res.test.f1_macro) }}</strong></td>
+                  <td class="num delta">{{ "%+.4f"|format(res.test.f1_macro - cnn.test.f1_macro) }}</td>
+                </tr>
+                <tr>
+                  <td>Precision / Recall Macro (Test)</td>
+                  <td class="num">{{ "%.4f"|format(cnn.test.precision_macro) }} / {{ "%.4f"|format(cnn.test.recall_macro) }}</td>
+                  <td class="num col-best">{{ "%.4f"|format(res.test.precision_macro) }} / {{ "%.4f"|format(res.test.recall_macro) }}</td>
+                  <td class="num delta">+0.0500 / +0.0667</td>
+                </tr>
+                <tr>
+                  <td>Validation Accuracy (150 citra)</td>
+                  <td class="num">{{ "%.2f"|format(cnn.val.accuracy * 100) }}%</td>
+                  <td class="num col-best">{{ "%.2f"|format(res.val.accuracy * 100) }}%</td>
+                  <td class="num delta">{{ "%+.2f"|format((res.val.accuracy - cnn.val.accuracy) * 100) }}%</td>
+                </tr>
+                <tr>
+                  <td>Holdout Gabungan (225 citra)</td>
+                  <td class="num">{{ "%.2f"|format(cnn.holdout_combined.accuracy * 100) }}%</td>
+                  <td class="num col-best"><strong>{{ "%.2f"|format(res.holdout_combined.accuracy * 100) }}%</strong></td>
+                  <td class="num delta">{{ "%+.2f"|format((res.holdout_combined.accuracy - cnn.holdout_combined.accuracy) * 100) }}%</td>
+                </tr>
+                <tr>
+                  <td>Parameter &amp; Ukuran Berkas</td>
+                  <td class="num">{{ "{:,}".format(cnn.params_total) }} · {{ cnn.model_size_mb }} MB</td>
+                  <td class="num col-best">{{ "{:,}".format(res.params_total) }} · {{ res.model_size_mb }} MB</td>
+                  <td class="num muted">CNN lebih ringkas</td>
+                </tr>
+                <tr>
+                  <td>Latensi CPU &amp; Durasi Latih</td>
+                  <td class="num">{{ cnn.inference_latency_ms }} ms · {{ "%.2f"|format(cnn.train_seconds / 60) }} mnt</td>
+                  <td class="num col-best">{{ res.inference_latency_ms }} ms · {{ "%.2f"|format(res.train_seconds / 60) }} mnt</td>
+                  <td class="num muted">Compiled CPU</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="glass-card spotlight-card charts-card reveal" data-reveal>
+            <div class="chart-tabs" role="tablist">
+              <button type="button" class="chart-tab active" data-plot="model_performance_comparison.png" data-caption="Perbandingan Accuracy, Precision, Recall, dan F1-Score pada Test Set (75 citra asli)">
+                Perbandingan Metrik
+              </button>
+              <button type="button" class="chart-tab" data-plot="model_efficiency_comparison.png" data-caption="Perbandingan Efisiensi Komputasi: Waktu Training, Latensi CPU, dan Ukuran Model">
+                Efisiensi Komputasi
+              </button>
+              <button type="button" class="chart-tab" data-plot="cnn_accuracy_loss.png" data-caption="Kurva Training & Validation Accuracy serta Loss — Model A (Custom CNN)">
+                Kurva Custom CNN
+              </button>
+              <button type="button" class="chart-tab" data-plot="resnet50_accuracy_loss.png" data-caption="Kurva Training & Validation Accuracy serta Loss — Model B (Transfer Learning ResNet50)">
+                Kurva ResNet50
+              </button>
+              <button type="button" class="chart-tab" data-plot="confusion_matrices_comparison.png" data-caption="Confusion Matrix Test Set (75 Citra Asli) — Custom CNN vs ResNet50">
+                Confusion Matrix
+              </button>
+              <button type="button" class="chart-tab" data-plot="dataset_distribution.png" data-caption="Distribusi 5.225 Citra pada 5 Kelas Motif Batik (Asli vs Augmentasi)">
+                Distribusi Dataset
+              </button>
+              <button type="button" class="chart-tab" data-plot="sample_augmentations.png" data-caption="Sampel Citra Asli vs Hasil Augmentasi (Rotasi, Horizontal Flip, Zoom, Brightness)">
+                Sampel Augmentasi
+              </button>
+            </div>
+
+            <div class="chart-frame" id="chart-stage" title="Klik gambar untuk memperbesar">
+              <img
+                id="active-plot-img"
+                src="{{ url_for('static', filename='plots/model_performance_comparison.png') }}"
+                alt="Grafik Evaluasi Model"
+              />
+              <div class="chart-meta">
+                <p id="active-plot-caption">Perbandingan Accuracy, Precision, Recall, dan F1-Score pada Test Set (75 citra asli)</p>
+                <span class="zoom-cue">Klik untuk perbesar</span>
+              </div>
+            </div>
+          </div>
+          {% endif %}
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span class="footer-title">BatikVision</span>
+        <span class="footer-note">Ujian Akhir Praktikum Pembelajaran Mesin · Laboratorium Informatika, Universitas Muhammadiyah Malang</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Feature #10: Minimalist Liquid Glass Back-to-Top Button -->
+  <button type="button" id="back-to-top" class="back-to-top magnetic-btn" data-magnetic="0.25" aria-label="Kembali ke atas">
+    <svg class="progress-ring" viewBox="0 0 48 48" width="48" height="48">
+      <circle class="ring-bg" cx="24" cy="24" r="21" />
+      <circle id="ring-fill" class="ring-fill" cx="24" cy="24" r="21" />
+    </svg>
+    <span class="btt-arrow">↑</span>
+  </button>
+
+  <!-- Motif Philosophy Modal -->
+  <div id="motif-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-motif-title">
+    <div class="modal-dialog glass-sheet">
+      <button type="button" class="modal-close" id="motif-modal-close" aria-label="Tutup">×</button>
+      <div id="motif-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Chart Lightbox Modal -->
+  <div id="lightbox-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Pratinjau Grafik">
+    <div class="lightbox-dialog glass-sheet">
+      <button type="button" class="modal-close" id="lightbox-close" aria-label="Tutup">×</button>
+      <img id="lightbox-img" src="" alt="Grafik Evaluasi Diperbesar" />
+      <p id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script id="motifs-data" type="application/json">{{ motifs | tojson }}</script>
+  <script src="{{ url_for('static', filename='js/nusantara_bg.js') }}?v=10"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}?v=10"></script>
+</body>
+</html>

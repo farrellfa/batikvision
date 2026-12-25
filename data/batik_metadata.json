@@ -1,0 +1,47 @@
+{
+  "batik_kawung": {
+    "display_name": "Batik Kawung",
+    "source_folder": "batik_kawung",
+    "region": "Yogyakarta & Surakarta, Jawa Tengah",
+    "philosophy": "Terinspirasi dari belahan buah aren (kolang-kaling) yang tersusun geometris empat arah mengelilingi satu titik pusat. Melambangkan kesucian hati, pengendalian diri, kebijaksanaan, serta harapan agar pemakainya senantiasa ingat asal-usul dan bermanfaat bagi sesama.",
+    "visual_characteristics": "Pola bulatan lonjong menyerupai empat kelopak atau biji buah aren yang tersusun simetris berulang dengan titik-titik kecil (isen-isen) di pusatnya.",
+    "traditional_usage": "Dahulu termasuk motif larangan keraton yang hanya dikenakan kalangan keluarga kerajaan; kini populer untuk busana adat, acara kenegaraan, dan fesyen kontemporer.",
+    "palette": ["#3E2723", "#D4A359", "#FAF3E0"]
+  },
+  "batik_megamendung": {
+    "display_name": "Batik Megamendung",
+    "source_folder": "batik_mega_mendung",
+    "region": "Cirebon, Jawa Barat",
+    "philosophy": "Melambangkan gumpalan awan pembawa hujan yang menyejukkan dan menghadirkan kesuburan bagi bumi. Gradasi tujuh lapis warnanya mencerminkan keteduhan jiwa, kesabaran, pengendalian emosi, serta kepemimpinan yang mengayomi.",
+    "visual_characteristics": "Motif awan melengkung bergelombang dengan garis tegas dan gradasi warna kontras (biru tua hingga biru muda atau merah marun) hasil akulturasi budaya Pesisir dan Tiongkok.",
+    "traditional_usage": "Dipakai pada acara formal, perayaan budaya pesisir Cirebon, hingga karya busana modern sebagai ikon kebanggaan Jawa Barat.",
+    "palette": ["#1B3B6F", "#4A90D9", "#D6E8F8"]
+  },
+  "batik_parang": {
+    "display_name": "Batik Parang",
+    "source_folder": "batik_parang",
+    "region": "Keraton Yogyakarta & Surakarta, Jawa",
+    "philosophy": "Berasal dari kata 'pereng' (lereng) dengan bentuk menyerupai huruf 'S' yang saling menjalin tanpa putus layaknya ombak samudra. Melambangkan keteguhan jiwa, semangat pantang menyerah, kesinambungan perjuangan, dan upaya terus-menerus memperbaiki diri.",
+    "visual_characteristics": "Deretan motif diagonal bersudut sekitar 45 derajat berbentuk huruf 'S' berulang yang dipisahkan garis paralel dan ornamen mlinjon di sela-selanya.",
+    "traditional_usage": "Salah satu motif tertua warisan era Mataram; secara tradisional dikenakan pada upacara adat keraton dan acara resmi sebagai simbol wibawa.",
+    "palette": ["#4A2C1D", "#C88A3B", "#F5E6CA"]
+  },
+  "batik_sidomukti": {
+    "display_name": "Batik Sidomukti",
+    "source_folder": "batik_sidomukti",
+    "region": "Surakarta (Solo), Jawa Tengah",
+    "philosophy": "Berasal dari kata 'sido' (terlaksana/menjadi) dan 'mukti' (kemuliaan, kesejahteraan, dan kebahagiaan lahir batin). Motif ini memanjatkan doa agar pemakainya selalu memperoleh kemakmuran, kehormatan, dan ketenteraman hidup.",
+    "visual_characteristics": "Pola geometris belah ketupat (ceplok) yang memuat ornamen klasik seperti sayap burung (sawatan), kupu-kupu, meru, dan dhampar dalam nuansa cokelat sogan.",
+    "traditional_usage": "Sangat sakral dan identik dikenakan oleh pasangan pengantin Jawa dalam upacara pernikahan adat sebagai simbol harapan rumah tangga yang sejahtera.",
+    "palette": ["#5C3A21", "#B67E3A", "#F2DEC0"]
+  },
+  "batik_truntum": {
+    "display_name": "Batik Truntum",
+    "source_folder": "batik_tuntrum",
+    "region": "Surakarta (Solo), Jawa Tengah",
+    "philosophy": "Diciptakan oleh Kanjeng Ratu Kencana (Permaisuri Sunan Pakubuwana III), berasal dari kata 'tumaruntum' yang berarti tumbuh kembali atau bersemi. Melambangkan cinta kasih yang tulus dan abadi serta tuntunan orang tua kepada anak.",
+    "visual_characteristics": "Taburan bunga kecil menyerupai kuncup melati atau bintang berwarna terang yang tersusun merata di atas latar gelap cokelat sogan tua atau hitam.",
+    "traditional_usage": "Lazim dikenakan oleh orang tua kedua mempelai saat prosesi pernikahan adat Jawa sebagai lambang doa restu dan bimbingan menuju kehidupan baru.",
+    "palette": ["#2B1D14", "#C99A5B", "#F7ECD8"]
+  }
+}

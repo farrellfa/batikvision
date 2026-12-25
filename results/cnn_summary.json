@@ -1,0 +1,30 @@
+{
+  "model_name": "Custom CNN",
+  "model_file": "models/batik_custom_cnn.keras",
+  "params_total": 424933,
+  "model_size_mb": 4.94,
+  "train_seconds": 1590.3,
+  "train_minutes": 26.5,
+  "epochs_trained": 20,
+  "inference_latency_ms": 17.15,
+  "test_metrics": {
+    "num_samples": 75,
+    "accuracy": 0.9333,
+    "precision_macro": 0.95,
+    "recall_macro": 0.9333,
+    "f1_macro": 0.9338,
+    "f1_weighted": 0.9338
+  },
+  "val_metrics": {
+    "num_samples": 150,
+    "accuracy": 0.9467,
+    "f1_macro": 0.9473
+  },
+  "holdout_combined_metrics": {
+    "num_samples": 225,
+    "accuracy": 0.9422,
+    "precision_macro": 0.948,
+    "recall_macro": 0.9422,
+    "f1_macro": 0.943
+  }
+}
