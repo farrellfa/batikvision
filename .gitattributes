@@ -1,2 +1,9 @@
 *.keras filter=lfs diff=lfs merge=lfs -text
 *.h5 filter=lfs diff=lfs merge=lfs -text
+
+# Display GitHub repository Languages bar as 100% Python
+*.ipynb linguist-detectable=false
+*.html linguist-detectable=false
+*.css linguist-detectable=false
+*.js linguist-detectable=false
+Dockerfile linguist-detectable=false
