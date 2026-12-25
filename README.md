@@ -1,11 +1,11 @@
 # 🎨 BatikVision
 ### Klasifikasi Motif Batik Indonesia Berbasis Deep Learning (Custom CNN & ResNet50) dengan Deployment Flask
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-fafarrel.pythonanywhere.com-2E7D32?logo=python&logoColor=white)](https://fafarrel.pythonanywhere.com)
 [![Flask Web App](https://img.shields.io/badge/Web%20App-Flask%20%2B%20HTML%2FCSS%2FJS-1B130E?logo=flask&logoColor=white)](app.py)
 [![Python 100%](https://img.shields.io/badge/Python-100%25-3776AB?logo=python&logoColor=white)](train_model.py)
 [![TensorFlow](https://img.shields.io/badge/TensorFlow-Deep%20Learning-FF6F00?logo=tensorflow&logoColor=white)](https://www.tensorflow.org/)
 [![Keras](https://img.shields.io/badge/Keras-API-D00000?logo=keras&logoColor=white)](https://keras.io/)
-[![Deploy on Render](https://img.shields.io/badge/Deploy-Render%20Free%20Docker-46E3B7?logo=render&logoColor=black)](docs/DEPLOY_RENDER.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 <div align="center">
@@ -341,8 +341,8 @@ docker run -p 10000:10000 batikvision
 
 ## 🔗 Tautan Demo Langsung & Repositori
 
-- **Repositori GitHub**: [BatikVision — `farrellfa/batikvision`](https://github.com/farrellfa/batikvision)
-- **Live Web App (Cloudflare Quick Tunnel / Demo Aktif)**: [Buka BatikVision AI Web App](https://trucks-honey-cursor-corners.trycloudflare.com) *(HTTPS publik langsung dari server Flask; dapat juga di-deploy permanen via Docker/Render menggunakan [`Dockerfile`](Dockerfile) & panduan [`docs/DEPLOY_RENDER.md`](docs/DEPLOY_RENDER.md))*
+- **Live Web App (Online 24 Jam — PythonAnywhere)**: [https://fafarrel.pythonanywhere.com](https://fafarrel.pythonanywhere.com) *(Aplikasi Web AI Flask aktif permanen dengan kedua model Deep Learning Custom CNN & Transfer Learning ResNet50)*
+- **Repositori GitHub**: [https://github.com/farrellfa/batikvision](https://github.com/farrellfa/batikvision)
 
 ---
 
@@ -461,6 +461,7 @@ batikvision/
 ## 👨‍💻 Identitas Pengembang, Kontak & Lisensi
 
 - **Pengembang**: **Muh. Farrell Fawwaz Annaufal** (`202510370110283`) — GitHub: [@farrellfa](https://github.com/farrellfa)
+- **Live Web App**: [https://fafarrel.pythonanywhere.com](https://fafarrel.pythonanywhere.com)
 - **Repositori**: [https://github.com/farrellfa/batikvision](https://github.com/farrellfa/batikvision)
 - **Mata Kuliah**: Praktikum Pembelajaran Mesin — Ujian Akhir Praktikum (UAP)
 - **Institusi**: Laboratorium Informatika, Universitas Muhammadiyah Malang

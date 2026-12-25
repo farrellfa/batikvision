@@ -63,4 +63,4 @@ Dokumen ini disusun khusus untuk membantu memaksimalkan dua komponen penilaian t
 3. Klik salah satu **Sampel Uji Instan** atau unggah gambar batik `.jpg`/`.png` dari laptop.
 4. Tunjukkan hasil prediksi kedua model berdampingan (nama motif, persentase keyakinan, waktu inferensi, asal daerah, filosofi budaya, ciri visual, dan bar distribusi probabilitas 5 kelas).
 5. Gulir ke bagian **Evaluasi & Perbandingan Model** untuk menampilkan tabel metrik serta klik tab grafik *Training Accuracy*, *Training Loss*, *Confusion Matrix*, dan *Sampel Augmentasi*.
-6. Buka repositori **GitHub** (`https://github.com/farrellfa/batikvision` — `README.md` + `pipeline/01_eda.py` s.d. `05_evaluation.py`) dan tautan **Live Web App** BatikVision.
+6. Buka repositori **GitHub** (`https://github.com/farrellfa/batikvision` — `README.md` + `train_model.py` + `pipeline/01_eda.py` s.d. `05_evaluation.py`) dan tautan **Live Web App** permanen (`https://fafarrel.pythonanywhere.com`).
