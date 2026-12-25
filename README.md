@@ -311,18 +311,27 @@ pip install -r requirements.txt
 pdm install
 ```
 
-### 3. Menjalankan Aplikasi Web Flask
+### 3. Pelatihan & Evaluasi Model (Custom CNN & ResNet50)
+```bash
+# Lihat ringkasan arsitektur & metrik evaluasi tersimpan
+python train_model.py --summary
+
+# Latih ulang kedua model dari awal (Custom CNN + Transfer Learning ResNet50)
+python train_model.py --model all --export-tflite
+```
+
+### 4. Menjalankan Aplikasi Web Flask
 ```bash
 python app.py
 ```
 Buka browser pada **`http://localhost:7860`**.
 
-### 4. Verifikasi Otomatis Endpoint Flask
+### 5. Verifikasi Otomatis Endpoint Flask
 ```bash
 python scripts/test_flask_app.py
 ```
 
-### 5. Menjalankan via Docker (Produksi / Render.com)
+### 6. Menjalankan via Docker (Produksi / Render.com)
 ```bash
 docker build -t batikvision .
 docker run -p 10000:10000 batikvision
@@ -352,6 +361,7 @@ batikvision/
 ├── .gitignore                               # Pengecualian cache & raw dataset lokal
 ├── .gitattributes                           # Pelacakan Git LFS untuk file .keras & .h5
 ├── app.py                                   # Backend Flask (/api/predict, /api/metrics, /health)
+├── train_model.py                           # Skrip utama pelatihan & evaluasi Custom CNN + ResNet50
 ├── data/
 │   ├── batik_metadata.json                  # Pengetahuan 5 motif (asal daerah, filosofi, ciri visual)
 │   └── dataset_summary.json                 # Statistik ringkas 5.225 citra
