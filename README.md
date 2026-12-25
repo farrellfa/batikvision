@@ -39,7 +39,8 @@
 - [Teknologi yang Digunakan](#-teknologi-yang-digunakan)
 - [Pengembangan Selanjutnya](#-pengembangan-selanjutnya)
 - [Referensi](#-referensi)
-- [Identitas Pengembang & Lisensi](#-identitas-pengembang--lisensi)
+- [Ucapan Terima Kasih](#-ucapan-terima-kasih)
+- [Identitas Pengembang, Kontak & Lisensi](#-identitas-pengembang-kontak--lisensi)
 - [Statistik Singkat](#-statistik-singkat)
 
 ---
@@ -294,7 +295,7 @@ Tabel berikut merangkum Precision, Recall, dan F1-Score tiap kelas pada **Test S
 ### 1. Clone Repositori (dengan Git LFS)
 ```bash
 git lfs install
-git clone https://github.com/<USERNAME_GITHUB>/batikvision.git
+git clone https://github.com/farrellfa/batikvision.git
 cd batikvision
 ```
 
@@ -329,10 +330,10 @@ docker run -p 10000:10000 batikvision
 
 ---
 
-## 🔗 Tautan Demo Langsung
+## 🔗 Tautan Demo Langsung & Repositori
 
-- **Live Web App (Render Free Tier)**: `https://<NAMA-APP>.onrender.com` *(ikuti panduan 3 langkah deploy gratis tanpa kartu kredit di [`docs/DEPLOY_RENDER.md`](docs/DEPLOY_RENDER.md))*
-- **Repositori GitHub**: `https://github.com/<USERNAME_GITHUB>/batikvision`
+- **Repositori GitHub**: [BatikVision — `farrellfa/batikvision`](https://github.com/farrellfa/batikvision)
+- **Live Web App (Cloudflare Quick Tunnel / Demo Aktif)**: [Buka BatikVision AI Web App](https://trucks-honey-cursor-corners.trycloudflare.com) *(HTTPS publik langsung dari server Flask; dapat juga di-deploy permanen via Docker/Render menggunakan [`Dockerfile`](Dockerfile) & panduan [`docs/DEPLOY_RENDER.md`](docs/DEPLOY_RENDER.md))*
 
 ---
 
@@ -345,7 +346,8 @@ batikvision/
 ├── Dockerfile                               # Container produksi Flask + LiteRT (Render Free Tier)
 ├── render.yaml                              # Blueprint konfigurasi deploy Render.com
 ├── .dockerignore                            # Pengecualian file non-produksi saat build Docker
-├── requirements.txt                         # Dependensi Python (pip)
+├── requirements.txt                         # Dependensi lengkap Python (training & lokal)
+├── requirements-prod.txt                    # Dependensi ringan produksi (Flask + LiteRT)
 ├── pyproject.toml                           # Konfigurasi proyek & PDM
 ├── .gitignore                               # Pengecualian cache & raw dataset lokal
 ├── .gitattributes                           # Pelacakan Git LFS untuk file .keras & .h5
@@ -397,9 +399,11 @@ batikvision/
 ├── templates/
 │   └── index.html                           # Antarmuka Web AI BatikVision
 ├── static/
-│   ├── css/style.css                        # Desain visual Nusantara Heritage Luxury
-│   ├── js/app.js                            # Interaksi unggah, prediksi & perbandingan model
-│   ├── plots/                               # Salinan grafik yang dilayani oleh Flask
+│   ├── css/style.css                        # Desain Light Liquid Glass Nusantara (100% Poppins)
+│   ├── images/nusantara_bg.jpg              # Latar ilustrasi Candi & Pohon Beringin
+│   ├── js/nusantara_bg.js                   # Kanvas hidup (awan, burung, daun beringin, parallax)
+│   ├── js/app.js                            # Interaksi AI, kamera, kuis, modal & efek scroll
+│   ├── plots/                               # Salinan grafik evaluasi yang dilayani oleh Flask
 │   └── samples/                             # 5 citra asli Test Set untuk demo instan
 └── docs/
     ├── DEPLOY_RENDER.md                     # Panduan deploy gratis ke Render.com (tanpa kartu kredit)
@@ -436,12 +440,29 @@ batikvision/
 
 ---
 
-## 👨‍💻 Identitas Pengembang & Lisensi
+## 🙏 Ucapan Terima Kasih
 
-- **Pengembang**: `[Nama Mahasiswa]` (`[NIM Mahasiswa]`)
+- Pengelola dataset citra motif batik Nusantara (Kaggle / Roboflow) atas ketersediaan data penelitian budaya Indonesia.
+- **TensorFlow, Keras, dan Google AI Edge LiteRT** untuk kerangka Deep Learning, bobot pretrained ImageNet, serta runtime inferensi ringan.
+- **Flask** dan ekosistem Python open-source untuk pengembangan aplikasi web AI yang cepat dan fleksibel.
+- Mata kuliah **Praktikum Pembelajaran Mesin** dan **Laboratorium Informatika — Universitas Muhammadiyah Malang (UMM)**.
+
+---
+
+## 👨‍💻 Identitas Pengembang, Kontak & Lisensi
+
+- **Pengembang**: `[Nama Mahasiswa]` (`[NIM Mahasiswa]`) — GitHub: [@farrellfa](https://github.com/farrellfa)
+- **Repositori**: [https://github.com/farrellfa/batikvision](https://github.com/farrellfa/batikvision)
 - **Mata Kuliah**: Praktikum Pembelajaran Mesin — Ujian Akhir Praktikum (UAP)
 - **Institusi**: Laboratorium Informatika, Universitas Muhammadiyah Malang
 - **Lisensi**: Kode sumber proyek dilisensikan di bawah **MIT License** — lihat [`LICENSE`](LICENSE).
+
+---
+
+<div align="center">
+  <h3>⭐ Beri bintang (Star) pada repositori ini jika proyek BatikVision bermanfaat!</h3>
+  <p>Dibuat untuk Ujian Akhir Praktikum Pembelajaran Mesin — Universitas Muhammadiyah Malang.</p>
+</div>
 
 ---
 
@@ -459,7 +480,11 @@ batikvision/
 | Jumlah Kelas Motif | 5 Motif Klasik Nusantara |
 | Total Dataset | 5.225 citra (`224×224` RGB, 0 duplikat lintas split) |
 | Latensi Inferensi Tercepat (CPU) | **17,15 ms/citra** (Custom CNN) |
-| Model Terkecil | **4,94 MB** (Custom CNN) |
+| Model Terkecil | **4,94 MB** (`.keras`) / **0,82 MB** (`.tflite` FP16) |
 | Waktu Training Tercepat | **8,19 menit** (ResNet50 Feature Extraction + Head) |
 
 </div>
+
+---
+
+**Terakhir Diperbarui:** Desember 2026

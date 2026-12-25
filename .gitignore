@@ -11,8 +11,10 @@ ENV/
 # Jupyter checkpoints
 .ipynb_checkpoints/
 
-# Local caches, redundant backup weights & large raw/augmented datasets
+# Local caches, portable tunnel launcher/binary, redundant backup weights & large datasets
 .keras_cache/
+tools/
+BUKA_LINK_PUBLIK.bat
 data/source_splits/
 data/batik_5class_5000/
 data/feature_cache/
