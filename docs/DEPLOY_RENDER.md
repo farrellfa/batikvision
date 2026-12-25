@@ -23,11 +23,11 @@ git lfs install
 git init -b main
 git add .
 git commit -m "Initial release: BatikVision Deep Learning Flask Web App"
-git remote add origin https://github.com/<USERNAME_GITHUB>/batikvision.git
+git remote add origin https://github.com/farrellfa/batikvision.git
 git push -u origin main
 ```
 
-*(Ganti `<USERNAME_GITHUB>` dengan username GitHub Anda. Jika diminta login GitHub, klik **Sign in with your browser** pada jendela popup Git Credential Manager.)*
+*(Jika diminta login GitHub, klik **Sign in with your browser** pada jendela popup Git Credential Manager.)*
 
 ---
 

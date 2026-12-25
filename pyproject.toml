@@ -2,6 +2,7 @@
 name = "batikvision"
 version = "1.0.0"
 description = "BatikVision: Klasifikasi Motif Batik Indonesia Berbasis Deep Learning (Custom CNN & Transfer Learning ResNet50) dengan Deployment Flask"
+authors = [{ name = "Muh. Farrell Fawwaz Annaufal" }]
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [

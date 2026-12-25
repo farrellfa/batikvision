@@ -56,8 +56,8 @@ Proyek ini membandingkan dua arsitektur Deep Learning yang berbeda secara adil p
 | Kolom Spreadsheet | Informasi Proyek |
 |---|---|
 | **Theme** | Culture (Kebudayaan) |
-| **Name** | `[Nama Mahasiswa]` |
-| **Student ID / NIM** | `[NIM Mahasiswa]` |
+| **Name** | Muh. Farrell Fawwaz Annaufal |
+| **Student ID / NIM** | `202510370110283` |
 | **Project Title** | BatikVision: Klasifikasi Motif Batik Indonesia Berbasis Deep Learning (CNN & ResNet50) dengan Deployment Flask |
 | **Data Types** | Data Gambar / Image Data (Motif Batik, 5.225 Citra — 5 Kelas Target) |
 | **Institusi** | Laboratorium Informatika — Universitas Muhammadiyah Malang (UAP Pembelajaran Mesin) |
@@ -451,7 +451,7 @@ batikvision/
 
 ## 👨‍💻 Identitas Pengembang, Kontak & Lisensi
 
-- **Pengembang**: `[Nama Mahasiswa]` (`[NIM Mahasiswa]`) — GitHub: [@farrellfa](https://github.com/farrellfa)
+- **Pengembang**: **Muh. Farrell Fawwaz Annaufal** (`202510370110283`) — GitHub: [@farrellfa](https://github.com/farrellfa)
 - **Repositori**: [https://github.com/farrellfa/batikvision](https://github.com/farrellfa/batikvision)
 - **Mata Kuliah**: Praktikum Pembelajaran Mesin — Ujian Akhir Praktikum (UAP)
 - **Institusi**: Laboratorium Informatika, Universitas Muhammadiyah Malang
