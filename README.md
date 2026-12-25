@@ -65,7 +65,7 @@ Proyek ini membandingkan dua arsitektur Deep Learning yang berbeda secara adil p
 ### 🌟 Sorotan Utama
 - **5.225 citra RGB (`224×224` px)** pada 5 kelas motif klasik seimbang dengan **0 duplikat lintas split** (terverifikasi hash MD5).
 - Perbandingan dua arsitektur Deep Learning: **Custom CNN** (`93,33%` Test Acc) vs **Transfer Learning ResNet50** (`100,00%` Test Acc / `99,11%` pada 225 citra *holdout* asli).
-- Pipeline modular lengkap: **5 Jupyter Notebook terstruktur** (`01_eda.ipynb` – `05_evaluation.ipynb`) dan artefak evaluasi CSV/JSON/PNG di folder [`results/`](results/).
+- Pipeline modular 100% Python: **5 skrip pipeline terstruktur** (`pipeline/01_eda.py` – `pipeline/05_evaluation.py`) dan artefak evaluasi CSV/JSON/PNG di folder [`results/`](results/).
 - Aplikasi Web **Flask** responsif dengan fitur unggah `.jpg`/`.png`, 5 sampel uji instan, mode **Bandingkan Kedua Model (Side-by-Side)**, dashboard evaluasi interaktif, serta ensiklopedia budaya 5 motif batik.
 
 ---
@@ -107,7 +107,7 @@ Testing       1.4%  ▌                                          75  (100% citra
 
 ![Distribusi Dataset BatikVision](results/dataset_distribution.png)
 
-> Analisis lengkap eksplorasi data tersedia di [`notebooks/01_eda.ipynb`](notebooks/01_eda.ipynb) dan daftar manifest 5.225 berkas di [`results/split_manifest.csv`](results/split_manifest.csv).
+> Analisis lengkap eksplorasi data tersedia di [`pipeline/01_eda.py`](pipeline/01_eda.py) dan daftar manifest 5.225 berkas di [`results/split_manifest.csv`](results/split_manifest.csv).
 
 ---
 
@@ -138,7 +138,7 @@ Training (5.000) / Validation (150) / Held-out Testing (75)
 
 ![Sampel Citra Asli & Augmentasi](results/sample_augmentations.png)
 
-> Detail pipeline prapemrosesan terdokumentasi di [`notebooks/02_preprocessing.ipynb`](notebooks/02_preprocessing.ipynb) dan [`scripts/prepare_dataset.py`](scripts/prepare_dataset.py).
+> Detail pipeline prapemrosesan terdokumentasi di [`pipeline/02_preprocessing.py`](pipeline/02_preprocessing.py) dan [`scripts/prepare_dataset.py`](scripts/prepare_dataset.py).
 
 ---
 
@@ -168,7 +168,7 @@ Dense(5, Softmax)
 
 - **Parameter**: `424.933` (`4,94 MB`)
 - **Pelatihan**: Optimizer **Adam** (`lr = 1e-3`), `SparseCategoricalCrossentropy`, `ReduceLROnPlateau`, `EarlyStopping(patience=6, restore_best_weights=True)` — berhenti di Epoch 20 dengan bobot terbaik dari Epoch 14.
-- **Notebook**: [`notebooks/03_custom_cnn.ipynb`](notebooks/03_custom_cnn.ipynb)
+- **Skrip Pipeline**: [`pipeline/03_custom_cnn.py`](pipeline/03_custom_cnn.py)
 
 ---
 
@@ -190,7 +190,7 @@ BatchNorm → Dropout(0.30) → Dense(5, Softmax)
 
 - **Parameter**: `24.122.757` total (`530.437` trainable head; ukuran file `92,67 MB`).
 - **Strategi Training**: Ekstraksi fitur 2.048-dim dari *frozen backbone*, pelatihan *head* dengan **Adam (`lr = 5e-4`)** & `CategoricalCrossentropy(label_smoothing=0.05)` selama 35 epoch (bobot terbaik Epoch 34), lalu digabung menjadi satu model end-to-end `models/batik_resnet50.keras`.
-- **Notebook**: [`notebooks/04_resnet50.ipynb`](notebooks/04_resnet50.ipynb)
+- **Skrip Pipeline**: [`pipeline/04_resnet50.py`](pipeline/04_resnet50.py)
 
 ---
 
@@ -273,7 +273,7 @@ Tabel berikut merangkum Precision, Recall, dan F1-Score tiap kelas pada **Test S
    - Pada **Validation Set (150 citra asli)**: hanya **2 kesalahan (`98,67%`)**, yakni 2 citra *Batik Parang* yang keliru terprediksi sebagai *Batik Truntum*.
    - Total pada **225 citra asli *holdout* gabungan**: **223/225 benar (`99,11%`)**, menunjukkan generalisasi kuat tanpa *overfitting*.
 
-> Analisis lengkap tersedia di [`notebooks/05_evaluation.ipynb`](notebooks/05_evaluation.ipynb) dan [`results/model_comparison.csv`](results/model_comparison.csv).
+> Analisis lengkap tersedia di [`pipeline/05_evaluation.py`](pipeline/05_evaluation.py) dan [`results/model_comparison.csv`](results/model_comparison.csv).
 
 ---
 
@@ -362,12 +362,12 @@ batikvision/
 │   ├── batik_custom_cnn.tflite              # Model A produksi FP16 LiteRT (0,82 MB)
 │   ├── batik_resnet50.keras                 # Model B terlatih Keras (92,67 MB)
 │   └── batik_resnet50.tflite                # Model B produksi FP16 LiteRT (45,91 MB)
-├── notebooks/
-│   ├── 01_eda.ipynb                         # Exploratory Data Analysis & keseimbangan dataset
-│   ├── 02_preprocessing.ipynb               # Pipeline split & augmentasi 5.225 citra
-│   ├── 03_custom_cnn.ipynb                  # Pelatihan & evaluasi Model A (Custom CNN)
-│   ├── 04_resnet50.ipynb                    # Pelatihan & evaluasi Model B (ResNet50)
-│   └── 05_evaluation.ipynb                  # Perbandingan komprehensif, error analysis & uji inferensi
+├── pipeline/
+│   ├── 01_eda.py                            # Exploratory Data Analysis & keseimbangan dataset
+│   ├── 02_preprocessing.py                  # Verifikasi & eksekusi split + augmentasi 5.225 citra
+│   ├── 03_custom_cnn.py                     # Arsitektur, pelatihan & evaluasi Model A (Custom CNN)
+│   ├── 04_resnet50.py                       # Arsitektur, pelatihan & evaluasi Model B (ResNet50)
+│   └── 05_evaluation.py                     # Perbandingan komprehensif, error analysis & uji inferensi
 ├── results/
 │   ├── best_model.json                      # Metadata model terbaik (ResNet50)
 │   ├── split_manifest.csv                   # Manifest 5.225 citra (train/val/test)
@@ -389,7 +389,6 @@ batikvision/
 ├── scripts/
 │   ├── prepare_dataset.py                   # Skrip preprocessing & augmentasi dataset
 │   ├── train_models.py                      # Skrip pelatihan & evaluasi kedua model
-│   ├── export_results_and_notebooks.py      # Generator artefak results/ & 5 notebook modular
 │   ├── export_tflite.py                     # Konversi FP16 TFLite & verifikasi akurasi test set
 │   └── test_flask_app.py                    # Pengujian otomatis end-to-end aplikasi Flask
 ├── utils/
@@ -417,7 +416,7 @@ batikvision/
 - **Deep Learning & Evaluasi**: TensorFlow, Keras, Scikit-learn, NumPy, Pandas, Pillow
 - **Visualisasi**: Matplotlib
 - **Web Backend & Deployment**: Flask, Gunicorn, Docker, HTML5, CSS3, JavaScript (ES6)
-- **Lingkungan Pengembangan**: Python 3.10+, Jupyter Notebook, PDM, Visual Studio Code, Git LFS
+- **Lingkungan Pengembangan**: Python 3.10+, PDM, Visual Studio Code, Git LFS
 
 ---
 

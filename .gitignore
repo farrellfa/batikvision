@@ -8,7 +8,9 @@ ENV/
 .pdm-python
 .pdm-build/
 
-# Jupyter checkpoints
+# Disallow Jupyter notebooks on GitHub (100% Python scripts)
+*.ipynb
+notebooks/
 .ipynb_checkpoints/
 
 # Local caches, portable tunnel launcher/binary, redundant backup weights & large datasets
