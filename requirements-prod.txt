@@ -1,0 +1,7 @@
+# Lightweight production dependencies for BatikVision Flask deployment
+# Runs both FP16 TFLite models (Custom CNN & ResNet50) in ~130 MB RAM
+flask>=3.0.0
+gunicorn>=22.0.0
+ai-edge-litert
+numpy>=1.26.0
+pillow>=10.0.0

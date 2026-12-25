@@ -69,13 +69,16 @@ def load_json_safe(path: Path) -> dict | None:
 
 
 def _load_tflite_predictor(tflite_path: Path):
-    """Build a thread-safe callable using Google AI Edge LiteRT (preferred) or tf.lite."""
+    """Build a thread-safe callable using LiteRT (preferred), tflite-runtime, or tf.lite."""
     try:
         from ai_edge_litert.interpreter import Interpreter
     except ImportError:
-        import tensorflow as tf
+        try:
+            from tflite_runtime.interpreter import Interpreter
+        except ImportError:
+            import tensorflow as tf
 
-        Interpreter = tf.lite.Interpreter
+            Interpreter = tf.lite.Interpreter
 
     interpreter = Interpreter(model_path=str(tflite_path))
     interpreter.allocate_tensors()
