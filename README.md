@@ -2,7 +2,7 @@
 ### Klasifikasi Motif Batik Indonesia Berbasis Deep Learning (Custom CNN & ResNet50) dengan Deployment Flask
 
 [![Flask Web App](https://img.shields.io/badge/Web%20App-Flask%20%2B%20HTML%2FCSS%2FJS-1B130E?logo=flask&logoColor=white)](app.py)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Python 100%](https://img.shields.io/badge/Python-100%25-3776AB?logo=python&logoColor=white)](train_model.py)
 [![TensorFlow](https://img.shields.io/badge/TensorFlow-Deep%20Learning-FF6F00?logo=tensorflow&logoColor=white)](https://www.tensorflow.org/)
 [![Keras](https://img.shields.io/badge/Keras-API-D00000?logo=keras&logoColor=white)](https://keras.io/)
 [![Deploy on Render](https://img.shields.io/badge/Deploy-Render%20Free%20Docker-46E3B7?logo=render&logoColor=black)](docs/DEPLOY_RENDER.md)
